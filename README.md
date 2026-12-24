@@ -120,3 +120,9 @@ pnpm tauri dev
 ```
 
 ---
+## Docker
+
+```bash
+docker build -t weektodo .
+docker run -p 9988:9988 weektodo   # http://localhost:9988
+```
