@@ -42,3 +42,7 @@ Quick reference for AI agents and developers on where features live and how non-
 - **Single-Layout Mounting & Nested Escape Modals**: Desktop vs Mobile shells mount conditionally via `uiStore.isMobile` (`+page.svelte`, `WeekBlocksView.svelte`). Nested confirmation dialogs (`ConfirmDialog.svelte`, `RecurringDeleteDialog.svelte`) use `role="alertdialog"`, `event.preventDefault()`, and `event.stopImmediatePropagation()` on `Escape` so parent sheets (`TaskDetailSheet`, `SettingsSheet`) stay open.
 - **Mobile System Back Navigation (`src/lib/domain/back-navigation.ts`)**: `initBackNavigation()` in `+page.svelte` + `pushBackLayer()` in sheets, dialogs, drawers, and mobile popovers maintain a single `__wtdBackSentinel` `history.pushState` entry while any overlay is open, so Android `WryActivity` (`canGoBack()` → `goBack()` → `popstate`) dismisses the topmost overlay (or steps back through `TaskDetailSheet` sub-panels / `taskDetailHistory`) instead of closing the app.
 - **Tests**: Run `pnpm test` (`Vitest` unit tests in `src/lib/**/*.test.ts`) and `cargo test --manifest-path src-tauri/Cargo.toml` for Rust security/HTTP/FS/MCP unit tests.
+
+## Docker Web UI
+- `Dockerfile` (node build -> nginx-unprivileged) serves the static SPA on port **9988** with SPA fallback (`nginx.conf`). Build/run: `docker build -t weektodo . && docker run -p 9988:9988 weektodo`.
+- `svelte` is pinned to `~5.57.3`: newer minors deprecate `{@const}`/`use:` and break the 0-warnings rule. `@sveltejs/kit` stays on v2 (remaining advisories target server-only features).
